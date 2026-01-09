@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shinwari Jongara</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="hamburger">
+    <div></div>
+    <div></div>
+    <div></div>
+</div>
+
+    <div class="container nav-container">
+        <a href="index.html" class="logo">Shinwari Jongara</a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#specials">Specials</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="order.html">Order</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section id="home" class="hero">
+    <div class="hero-content">
+        <h1>Shinwari Jongara</h1>
+        <p>Authentic Desi BBQ & Platters</p>
+        <button onclick="window.location.href='menu.html'" class="more-btn">View Menu</button>
+    </div>
+</section>
+
+<!-- SPECIAL DISHES -->
+<section id="specials" class="special-dishes">
+    <h2>🔥 Our Specials</h2>
+    <div class="dishes">
+        <div class="dish-card"><img src="shinwari4.jpg" alt="Mutton BBQ Platter"><p>Mutton BBQ Platter</p></div>
+        <div class="dish-card"><img src="shinwari4.jpg" alt="Lahori Dampukh Platter"><p>Lahori Dampukh Platter</p></div>
+        <div class="dish-card"><img src="shinwari3.jpg" alt="BBQ Platter"><p>BBQ Platter</p></div>
+    </div>
+    <button onclick="window.location.href='order.html'" class="more-btn">Order Now</button>
+</section>
+
+<!-- ABOUT US -->
+<section id="about" class="about">
+    <h2>About Us</h2>
+    <p>Shinwari Jongara is your go-to destination for authentic Desi BBQ and platters. Our recipes are traditional, our ingredients fresh, and every dish is cooked to perfection. Come taste the best BBQ in town!</p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <p>📞 Phone: +92 300 1234567</p>
+    <p>📧 Email: muneebkhan7890t@gmail.com</p>
+    <p>📍 Address: LAHAM Street, Your City</p>
+</section>
+<script>
+// MOBILE NAVBAR TOGGLE
+const hamburger = document.querySelector('.hamburger');
+const navLinks = document.querySelector('.nav-links');
+
+hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+});
+</script>
+
+
+</body>
+</html>

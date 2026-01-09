@@ -1,0 +1,50 @@
+/* Form box */
+.order-form {
+    background: #1c1c1c;
+    padding: 30px;
+    width: 330px;
+    border-radius: 12px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+    text-align: center;
+}
+
+/* Heading */
+.order-form h2 {
+    color: #ff9800;
+    margin-bottom: 15px;
+}
+
+/* Inputs */
+.order-form input,
+.order-form select,
+.order-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+}
+
+/* Textarea */
+.order-form textarea {
+    resize: none;
+    height: 80px;
+}
+
+/* Button */
+.order-form button {
+    width: 100%;
+    padding: 12px;
+    background: #ff9800;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.order-form button:hover {
+    background: #ffa726;
+}

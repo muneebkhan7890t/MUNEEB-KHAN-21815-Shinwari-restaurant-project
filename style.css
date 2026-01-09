@@ -1,0 +1,255 @@
+/* ===== GENERAL RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: #fff;
+    line-height: 1.5;
+    scroll-behavior: smooth;
+}
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    background: #111;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 999;
+}
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: auto;
+    padding: 10px 20px;
+}
+.logo {
+    color: #ff9800;
+    font-weight: bold;
+    font-size: 22px;
+    text-decoration: none;
+}
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+.nav-links li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+}
+.nav-links li a:hover {
+    color: #ff9800;
+}
+
+/* HAMBURGER FOR MOBILE */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+.hamburger div {
+    width: 25px;
+    height: 3px;
+    background: #fff;
+}
+
+/* ===== HERO ===== */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)),
+                url("shinwari33.jpg") no-repeat center center;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px; /* navbar height */
+}
+.hero h1 {
+    font-size: 48px;
+    color: #ff9800;
+}
+.hero p {
+    font-size: 20px;
+    margin-top: 15px;
+}
+.hero .more-btn {
+    margin-top: 20px;
+    padding: 14px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #ff9800, #ffb74d);
+    color: #fff;
+    cursor: pointer;
+}
+.hero .more-btn:hover {
+    background: linear-gradient(90deg, #ffb74d, #ff9800);
+}
+
+/* ===== SPECIAL DISHES ===== */
+.special-dishes {
+    padding: 60px 20px;
+    text-align: center;
+}
+.special-dishes h2 {
+    font-size: 36px;
+    color: #ff9800;
+    margin-bottom: 40px;
+}
+.dishes {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+.dish-card {
+    background: #222;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    padding: 15px;
+    width: 220px;
+    cursor: pointer;
+    transition: 0.3s;
+    text-align: center;
+    font-weight: bold;
+    font-size: 16px;
+    color: #fff;
+}
+.dish-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+    background: #333;
+}
+.dish-card img {
+    border-radius: 15px;
+    margin-bottom: 10px;
+}
+.more-btn {
+    margin-top: 40px;
+    padding: 14px 35px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #ff9800, #ffb74d);
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.more-btn:hover {
+    background: linear-gradient(90deg, #ffb74d, #ff9800);
+    transform: translateY(-3px);
+}
+
+/* ===== MENU & ORDER ===== */
+.menu-section, .order {
+    padding: 30px 20px;
+}
+.menu-section h2, .order h2 {
+    font-size: 28px;
+    color: #ff9800;
+    margin-bottom: 20px;
+}
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    background: #222;
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin: 8px 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+.menu-item input {
+    width: 50px;
+    border-radius: 6px;
+    border: none;
+    padding: 5px;
+    text-align: center;
+}
+.order-container {
+    max-width: 400px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+}
+.order-container input,
+.order-container select,
+.order-container button {
+    margin: 10px 0;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+}
+.order-container button {
+    background: linear-gradient(90deg,#ff9800,#ffb74d);
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+}
+.order-container button:hover {
+    background: linear-gradient(90deg,#ffb74d,#ff9800);
+}
+#cart-summary {
+    text-align: center;
+    margin-top: 20px;
+}
+#cart-summary p {
+    font-size: 16px;
+}
+
+/* ABOUT & CONTACT */
+.about, .contact {
+    padding: 50px 20px;
+    text-align: center;
+}
+.about h2, .contact h2 {
+    font-size: 32px;
+    color: #ff9800;
+    margin-bottom: 20px;
+}
+.about p, .contact p {
+    font-size: 18px;
+    max-width: 700px;
+    margin: auto;
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width:768px){
+    .hero h1 { font-size: 32px; }
+    .hero p { font-size: 16px; }
+    .dishes { flex-direction: column; align-items: center; gap: 20px; }
+    .dish-card { width: 90%; }
+    .more-btn { width: 90%; }
+    .menu-item { flex-direction: column; align-items: flex-start; }
+    .order-container { width: 90%; }
+
+    /* NAVBAR MOBILE */
+    .hamburger { display: flex; }
+    .nav-links { 
+        flex-direction: column; 
+        gap: 10px; 
+        background: #111; 
+        position: absolute; 
+        top: 50px; 
+        right: 0; 
+        width: 200px; 
+        display: none; 
+        padding: 20px; 
+    }
+    .nav-links.active { display: flex; }
+}

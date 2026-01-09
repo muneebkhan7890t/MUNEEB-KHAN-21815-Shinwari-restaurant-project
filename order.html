@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shinwari Jongara | Order</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="order">
+    <h2>Place Your Order</h2>
+    <div class="order-container">
+        <input type="text" id="name" placeholder="Your Name">
+        <input type="text" id="phone" placeholder="Phone Number">
+        <select id="dish">
+            <option value="1500">LAHAM Dampukh Platter</option>
+            <option value="1200">BBQ Platter</option>
+            <option value="1800">Mutton BBQ Platter</option>
+            <option value="1800">Chicken</option>
+            <option value="1800">Fish</option>
+
+        </select>
+        <input type="number" id="quantity" placeholder="Quantity" min="1" value="1">
+        <p>Delivery: 200 PKR</p>
+        <p>Total: <span id="total">0</span> PKR</p>
+        <button onclick="orderNow()">Order Now</button>
+    </div>
+</div>
+
+<script>
+const deliveryCharge = 200;
+
+// Calculate total
+function updateTotal(){
+    const price = Number(document.getElementById("dish").value);
+    const quantity = Number(document.getElementById("quantity").value);
+    document.getElementById("total").innerText = price*quantity + deliveryCharge;
+}
+
+document.getElementById("dish").addEventListener("change", updateTotal);
+document.getElementById("quantity").addEventListener("input", updateTotal);
+updateTotal();
+
+function orderNow(){
+    const name = document.getElementById("name").value;
+    const phone = document.getElementById("phone").value;
+    const dishSelect = document.getElementById("dish");
+    const dishText = dishSelect.options[dishSelect.selectedIndex].text;
+    const quantity = Number(document.getElementById("quantity").value);
+    const total = Number(document.getElementById("total").innerText);
+
+    if(!name || !phone){ alert("Please fill your name and phone."); return; }
+
+    if(!navigator.geolocation){ alert("Geolocation not supported."); return; }
+
+    navigator.geolocation.getCurrentPosition(function(position){
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+        const mapLink = `https://www.google.com/maps?q=${lat},${lon}`;
+
+        const orderText = `
+🍽️ Shinwari Jongara Order
+Name: ${name}
+Phone: ${phone}
+Dish: ${dishText}
+Quantity: ${quantity}
+Delivery: ${deliveryCharge} PKR
+Total: ${total} PKR
+Location: ${mapLink}`;
+
+        const whatsappNumber = "923001234567"; // your WhatsApp number
+        const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(orderText)}`;
+        window.open(whatsappURL, "_blank");
+    }, function(){
+        alert("Location permission denied");
+    });
+}
+</script>
+
+</body>
+</html>
